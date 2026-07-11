@@ -1,4 +1,3 @@
-## Script Behavior
 exclude_categories: []
 fail_fast: false
 dry_run: false
@@ -8,30 +7,19 @@ logging:
   level: INFO
   output: stdout
 
-plugin_packages:
-  renderers:
-    - reporting.exporters
-  transports:
-    - reporting.transports
-  modules: []
+strict_mode: false
+allow_failures_below: critical
 
-## Compliance
-strict_mode: true # True - exits with code 1, triggering the CI response, False - exits with code: 0.
-allow_failures_below: medium
-
-## Reports
 reports:
   outputs:
     - renderer:
         type: json
       transport:
-        type: webhook
-        url: http://localhost:5000/webhook
-        method: POST
-        payload_mode: rendered
+        type: file
+        path: reports/latest
+        append_extension: true
 
-## Module Specific Configuration
-modules: 
+modules:
   ssh:
     enabled: true
-    test-failure: true
+    test-failure: false

@@ -59,7 +59,7 @@ class BaseTransport(ABC):
 
 
 class TypedTransport(BaseTransport, Generic[TReportTransport], ABC):
-    config_model: type[TReportTransport] # type: ignore
+    config_model: type[TReportTransport]  # type: ignore
 
     def publish(self, rendered_report: RenderedReport, transport: ResolvedPluginConfig) -> str:
         if not isinstance(transport.config, self.config_model):
