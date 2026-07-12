@@ -1,5 +1,14 @@
+
+<div align="center">
+
+<img src="https://static.hexdev.lol/hydrogen/icon.svg" width="100" height="100">
+
 # Hydrogen
+
 **Lightweight, extensible server security auditing — from a single YAML file.**
+</div>
+
+---
 
 Hydrogen runs your security checks concurrently, evaluates severity, and delivers reports wherever you need them — disk, webhook, or your own custom transport. Focused on extensibility, built for your server.
 
