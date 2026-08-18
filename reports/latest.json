@@ -1,0 +1,100 @@
+{
+  "generated_at": "2026-08-18T07:33:16.451696Z",
+  "results": [
+    {
+      "module": {
+        "identifier": "ssh",
+        "name": "SSH Security Audit",
+        "category": "ssh",
+        "version": "0.1.0",
+        "api_version": "1",
+        "description": "Audits OpenSSH server configuration."
+      },
+      "result": {
+        "status": "fail",
+        "findings": [
+          {
+            "name": "permit_root_login_enabled",
+            "description": "Directive PermitRootLogin should be set to 'no' or 'forced-commands-only'.",
+            "severity": "critical"
+          },
+          {
+            "name": "password_authentication_enabled",
+            "description": "Directive PasswordAuthentication should be disabled to prefer key-based access.",
+            "severity": "high"
+          },
+          {
+            "name": "max_auth_tries_too_high",
+            "description": "Directive MaxAuthTries should be 4 or less.",
+            "severity": "medium"
+          }
+        ],
+        "risk_level": 0.95
+      },
+      "stats": {
+        "duration_seconds": 0.001222051003423985,
+        "finding_counts": {
+          "critical": 1,
+          "high": 1,
+          "medium": 1
+        }
+      },
+      "error": null
+    },
+    {
+      "module": {
+        "identifier": "systemd",
+        "name": "Systemd Security Audit",
+        "category": "systemd",
+        "version": "0.1.0",
+        "api_version": "1",
+        "description": "Audits systemd service and timer configuration."
+      },
+      "result": {
+        "status": "pass",
+        "findings": [],
+        "risk_level": 0.0
+      },
+      "stats": {
+        "duration_seconds": 0.7055667790009466,
+        "finding_counts": {}
+      },
+      "error": null
+    },
+    {
+      "module": {
+        "identifier": "docker",
+        "name": "Docker Security Audit",
+        "category": "docker",
+        "version": "0.1.0",
+        "api_version": "1",
+        "description": "Audits Docker daemon and container security posture."
+      },
+      "result": {
+        "status": "fail",
+        "findings": [
+          {
+            "name": "docker_daemon_config_missing",
+            "description": "Docker daemon config /etc/docker/daemon.json was not found.",
+            "severity": "medium"
+          },
+          {
+            "name": "docker_ps_failed",
+            "description": "Failed to enumerate running Docker containers.",
+            "severity": "medium"
+          }
+        ],
+        "risk_level": 0.4
+      },
+      "stats": {
+        "duration_seconds": 0.010633127996698022,
+        "finding_counts": {
+          "medium": 2
+        }
+      },
+      "error": null
+    }
+  ],
+  "exit_code": 0,
+  "plugin_errors": []
+}
